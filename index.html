@@ -177,7 +177,7 @@
                 </div>
             </div>
 
-            <!-- פעולות: שם לקוח, ניהול גרסאות, ייצוא לאקסל והדפסה -->
+            <!-- פעולות: שם לקוח, השוואת תרחישים, ניהול גרסאות, ייצוא לאקסל והדפסה -->
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto justify-end">
                 <!-- שדה שם לקוח -->
                 <div class="flex items-center bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5 w-full sm:w-44">
@@ -191,6 +191,14 @@
                         class="print-clean-input bg-transparent text-xs font-medium text-slate-800 placeholder:text-slate-400 w-full outline-none"
                     >
                 </div>
+
+                <!-- כפתור השוואת תרחישים -->
+                <button type="button" id="openCompareModalBtn" class="no-print text-xs font-semibold text-indigo-800 hover:text-indigo-950 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/90 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>השוואת תרחישים</span>
+                </button>
 
                 <!-- כפתור ניהול גרסאות ונקודות שחזור -->
                 <button type="button" id="openVersionsModalBtn" class="no-print text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer">
@@ -484,7 +492,7 @@
                     </div>
 
                     <div id="taxControlsContainer" class="space-y-3 transition-opacity">
-                        <!-- פיצול קיבוע זכויות 2026: פטור נוסף משוריין (22.5%) + פטור בסיסי (עד 35% - מושפע מפיצויים) -->
+                        <!-- פיצול קיבוע זכויות 2026: פטור נוסף משוריין (22.5%) + פטור בסיסי (עד 35% - מושפע מפיצויים והיוון) -->
                         <div class="bg-indigo-50/40 border border-indigo-100 rounded-xl p-3 space-y-2.5">
                             <!-- רכיב א: פטור נוסף (קבוע 22.5% - לא מושפע מפיצויים) -->
                             <div class="flex items-center justify-between text-xs">
@@ -495,7 +503,7 @@
                                 <span id="kibuaAdditionalAmountLabel" class="font-bold text-indigo-800 tabular-nums">2,122 ₪</span>
                             </div>
 
-                            <!-- רכיב ב: פטור בסיסי (עד 35% - מושפע מפיצויים פטורים) -->
+                            <!-- רכיב ב: פטור בסיסי (עד 35% - מושפע מפיצויים פטורים והיוון) -->
                             <div class="pt-2 border-t border-indigo-100/80">
                                 <div class="flex items-center justify-between mb-1">
                                     <label for="kibuaBasicPctInput" class="text-xs font-semibold text-slate-700">פטור בסיסי (עד 35% – מושפע מפיצויים):</label>
@@ -537,6 +545,21 @@
                                             class="w-full text-left font-bold text-slate-800 bg-white border border-slate-200 rounded-md py-0.5 pr-2 pl-5 outline-none focus:border-indigo-400 tabular-nums"
                                         >
                                         <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">₪</span>
+                                    </div>
+                                </div>
+                                <!-- היוון קצבה בקיבוע זכויות (משיכה הונית פטורה מתוך הפטור הבסיסי) -->
+                                <div class="no-print mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                                    <label for="kibuaCapitalizationInput" class="shrink-0" title="משיכת סכום חד-פעמי פטור ממס מתוך סל הפטור הבסיסי (594,090 ₪)">היוון קצבה בקיבוע (משיכה פטורה):</label>
+                                    <div class="relative w-32">
+                                        <input 
+                                            type="text" 
+                                            id="kibuaCapitalizationInput" 
+                                            inputmode="numeric"
+                                            value="0" 
+                                            placeholder="0"
+                                            class="w-full text-left font-bold text-emerald-800 bg-white border border-emerald-200 rounded-md py-0.5 pr-2 pl-5 outline-none focus:border-emerald-500 tabular-nums"
+                                        >
+                                        <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[10px] text-emerald-500">₪</span>
                                     </div>
                                 </div>
                             </div>
@@ -725,6 +748,10 @@
                             <span>מתוך סך כספים נזילים:</span>
                             <strong id="liquidPoolRefDisplay" class="text-slate-800 tabular-nums">600,000 ₪</strong>
                         </div>
+                        <div id="liquidCapitalizationBonusRow" class="hidden flex justify-between text-indigo-700 font-semibold">
+                            <span>כולל היוון קצבה פטור (161ד):</span>
+                            <strong id="liquidCapitalizationBonusDisplay" class="tabular-nums">+ 0 ₪</strong>
+                        </div>
                         <div class="flex justify-between text-slate-500">
                             <span>אחוז מסך הצבירה הכוללת:</span>
                             <strong id="liquidTotalShareDisplay" class="text-emerald-700 tabular-nums">20%</strong>
@@ -763,6 +790,45 @@
         </section>
 
     </main>
+
+    <!-- חלון מודאלי להשוואת תרחישים זה-מול-זה -->
+    <div id="compareModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-4 bg-gradient-to-l from-indigo-50 to-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">השוואת תרחישי פרישה זה-מול-זה</h3>
+                        <p class="text-xs text-slate-500">בחר עד 3 תרחישים (מצב נוכחי, גרסאות שמורות או תרחישי קיצון של הלקוח) להשוואה ברורה</p>
+                    </div>
+                </div>
+                <button type="button" id="closeCompareModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- כפתורי קיצור להשוואה מהירה -->
+            <div class="px-5 py-2.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-slate-600 ml-1">תבניות השוואה מהירות:</span>
+                    <button type="button" id="comparePresetCurrentVsExtremesBtn" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200 cursor-pointer">המצב הנוכחי מול 100% קצבה ו-0% קצבה</button>
+                    <button type="button" id="comparePresetSavedBtn" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-amber-800 font-semibold border border-slate-200 cursor-pointer">השוואת גרסאות שמורות</button>
+                </div>
+                <span class="text-[11px] text-slate-400">נקודת האיזון מחושבת מול עמודה א'</span>
+            </div>
+
+            <!-- תוכן טבלת ההשוואה -->
+            <div id="compareTableContainer" class="p-4 sm:p-5 overflow-auto flex-1">
+                <!-- מוזרק דינמית ע"י JS -->
+            </div>
+        </div>
+    </div>
 
     <!-- חלון מודאלי לניהול גרסאות ונקודות שחזור (Snapshots) -->
     <div id="versionsModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -869,8 +935,9 @@
                 otherIncome: 0,
                 taxEnabled: true,
                 kibuaAdditionalApplied: true, // פטור נוסף קבוע 22.5% (לא מושפע מפיצויים)
-                kibuaBasicPct: 35, // פטור בסיסי עד 35% (מושפע מפיצויים פטורים)
+                kibuaBasicPct: 35, // פטור בסיסי עד 35% (מושפע מפיצויים פטורים והיוון)
                 exemptSeveranceUsed: 0, // פיצויים פטורים שנמשכו (מוכפלים ב-1.35)
+                kibuaCapitalizationAmount: 0, // היוון קצבה בקיבוע זכויות (משיכה פטורה מתוך הפטור הבסיסי)
                 creditPoints: 2.25,
                 btlHealthStatus: 'retirement_age', // retirement_age | early_retirement | exempt
                 btlExemptWhenIncomeTaxExempt: true
@@ -969,6 +1036,7 @@
                         kibuaAdditionalApplied: true,
                         kibuaBasicPct: 35,
                         exemptSeveranceUsed: 0,
+                        kibuaCapitalizationAmount: 0,
                         creditPoints: 2.25,
                         btlHealthStatus: 'retirement_age',
                         btlExemptWhenIncomeTaxExempt: true
@@ -1020,6 +1088,7 @@
             const kibuaBasicPctSlider = document.getElementById('kibuaBasicPctSlider');
             const kibuaBasicPctInput = document.getElementById('kibuaBasicPctInput');
             const exemptSeveranceInput = document.getElementById('exemptSeveranceInput');
+            const kibuaCapitalizationInput = document.getElementById('kibuaCapitalizationInput');
             const kibuaTotalPctLabel = document.getElementById('kibuaTotalPctLabel');
             const kibuaExemptAmountHint = document.getElementById('kibuaExemptAmountHint');
             const creditPointsInput = document.getElementById('creditPointsInput');
@@ -1050,6 +1119,8 @@
 
             const liquidCashDisplay = document.getElementById('liquidCashDisplay');
             const liquidPoolRefDisplay = document.getElementById('liquidPoolRefDisplay');
+            const liquidCapitalizationBonusRow = document.getElementById('liquidCapitalizationBonusRow');
+            const liquidCapitalizationBonusDisplay = document.getElementById('liquidCapitalizationBonusDisplay');
             const liquidTotalShareDisplay = document.getElementById('liquidTotalShareDisplay');
 
             const barTotalCapitalLabel = document.getElementById('barTotalCapitalLabel');
@@ -1064,6 +1135,13 @@
             const pensionTaxStatusPill = document.getElementById('pensionTaxStatusPill');
             const monthlyPensionNetDisplay = document.getElementById('monthlyPensionNetDisplay');
             const pensionGrossAndTaxSubline = document.getElementById('pensionGrossAndTaxSubline');
+
+            const openCompareModalBtn = document.getElementById('openCompareModalBtn');
+            const compareModal = document.getElementById('compareModal');
+            const closeCompareModalBtn = document.getElementById('closeCompareModalBtn');
+            const comparePresetCurrentVsExtremesBtn = document.getElementById('comparePresetCurrentVsExtremesBtn');
+            const comparePresetSavedBtn = document.getElementById('comparePresetSavedBtn');
+            const compareTableContainer = document.getElementById('compareTableContainer');
 
             const openVersionsModalBtn = document.getElementById('openVersionsModalBtn');
             const versionsModal = document.getElementById('versionsModal');
@@ -1081,14 +1159,14 @@
             const pdfReportRoot = document.getElementById('pdfReportRoot');
 
             // --- פונקציית חישוב מרכזית של סך הצבירה והקצבאות (לפי סדר עדיפות מלמעלה למטה) ---
-            const computeAggregates = () => {
-                const safeDefaultFactor = Math.max(1, state.defaultFactor || 200);
+            const computeAggregatesForState = (targetState) => {
+                const safeDefaultFactor = Math.max(1, targetState.defaultFactor || 200);
                 let mandatoryCapital = 0;
                 let mandatoryMonthlyPension = 0;
                 let liquidPoolCapital = 0;
                 let maxOptionalMonthlyPension = 0;
 
-                state.sources.forEach((src) => {
+                (targetState.sources || []).forEach((src) => {
                     const amt = Math.max(0, src.amount || 0);
                     const factor = Math.max(1, src.customFactor || safeDefaultFactor);
                     if (src.type === 'mandatory') {
@@ -1100,7 +1178,7 @@
                     }
                 });
 
-                const ratio = Math.min(1, Math.max(0, (state.liquidToPensionPct || 0) / 100));
+                const ratio = Math.min(1, Math.max(0, (targetState.liquidToPensionPct || 0) / 100));
                 const liquidConvertedCapital = liquidPoolCapital * ratio;
                 const liquidRemainingCapital = liquidPoolCapital - liquidConvertedCapital;
 
@@ -1111,7 +1189,7 @@
                 let recognizedMonthlyPension = 0; // קצבה מוכרת (פטורה ממס ומביטוח לאומי) מתוך הנזיל
                 const sourceBreakdowns = {};
 
-                state.sources.forEach((src) => {
+                (targetState.sources || []).forEach((src) => {
                     const amt = Math.max(0, src.amount || 0);
                     const factor = Math.max(1, src.customFactor || safeDefaultFactor);
                     if (src.type === 'mandatory') {
@@ -1144,6 +1222,8 @@
                 const totalAll = mandatoryCapital + liquidPoolCapital;
                 const totalMonthlyPension = mandatoryMonthlyPension + optionalMonthlyPension;
                 const totalEligibleMonthlyPension = mandatoryMonthlyPension + optionalEligibleMonthlyPension;
+                const kibuaCapitalizationBonus = targetState.taxEnabled ? Math.max(0, targetState.kibuaCapitalizationAmount || 0) : 0;
+                const totalLiquidInHand = liquidRemainingCapital + kibuaCapitalizationBonus;
 
                 return {
                     totalAll,
@@ -1153,6 +1233,8 @@
                     maxOptionalMonthlyPension,
                     liquidConvertedCapital,
                     liquidRemainingCapital,
+                    kibuaCapitalizationBonus,
+                    totalLiquidInHand,
                     optionalMonthlyPension,
                     optionalEligibleMonthlyPension,
                     recognizedMonthlyPension,
@@ -1162,26 +1244,28 @@
                 };
             };
 
+            const computeAggregates = () => computeAggregatesForState(state);
+
             // --- חישוב אומדן מס הכנסה, מס בריאות וביטוח לאומי חודשי על קצבה (נתוני 2026) ---
             const KIBUA_CEILING_MONTHLY = 9430; // תקרת קצבה מזכה חודשית 2026 (₪) - עמוד 12 בחוברת רשות המסים
             const KIBUA_ADDITIONAL_MAX_PCT = 22.5; // פטור נוסף משוריין – 22.5% (לא מושפע ממשיכת פיצויים)
-            const KIBUA_BASIC_MAX_PCT = 35; // פטור בסיסי מירבי – 35% (מושפע מפיצויים פטורים × 1.35)
+            const KIBUA_BASIC_MAX_PCT = 35; // פטור בסיסי מירבי – 35% (מושפע מפיצויים פטורים × 1.35 והיוון)
             const CREDIT_POINT_MONTHLY_VALUE = 242; // שווי נקודת זיכוי חודשית 2026 (₪) - עמוד 12 בחוברת רשות המסים
             const AVG_WAGE_2026 = 13769; // שכר ממוצע במשק 2026 (₪) - עמוד 12 בחוברת רשות המסים
             const BTL_REDUCED_THRESHOLD = Math.round(AVG_WAGE_2026 * 0.60); // 60% מהשכר הממוצע = 8,261 ₪
             const BTL_MAX_CEILING = 51910; // תקרת הכנסה חייבת בדמי ביטוח לאומי ומס בריאות (₪)
 
-            const calculateMonthlyPensionTax = (eligibleGrossPension) => {
-                const additionalPct = state.kibuaAdditionalApplied ? KIBUA_ADDITIONAL_MAX_PCT : 0;
-                const basicPct = Math.min(KIBUA_BASIC_MAX_PCT, Math.max(0, state.kibuaBasicPct || 0));
+            const calculateMonthlyPensionTaxForState = (targetState, eligibleGrossPension) => {
+                const additionalPct = targetState.kibuaAdditionalApplied ? KIBUA_ADDITIONAL_MAX_PCT : 0;
+                const basicPct = Math.min(KIBUA_BASIC_MAX_PCT, Math.max(0, targetState.kibuaBasicPct || 0));
                 const totalExemptPct = additionalPct + basicPct;
 
                 const additionalExemptAmount = KIBUA_CEILING_MONTHLY * (additionalPct / 100);
                 const basicExemptAmount = KIBUA_CEILING_MONTHLY * (basicPct / 100);
                 const exemptAmount = additionalExemptAmount + basicExemptAmount;
-                const creditsValue = Math.max(0, state.creditPoints || 0) * CREDIT_POINT_MONTHLY_VALUE;
+                const creditsValue = Math.max(0, targetState.creditPoints || 0) * CREDIT_POINT_MONTHLY_VALUE;
 
-                if (!state.taxEnabled || eligibleGrossPension <= 0) {
+                if (!targetState.taxEnabled || eligibleGrossPension <= 0) {
                     return {
                         basicPct,
                         additionalPct,
@@ -1230,11 +1314,11 @@
                 // 2. חישוב דמי ביטוח לאומי ומס בריאות מקצבה מזכה (והפחתה/פטור כאשר פטורים ממס הכנסה)
                 let btlHealthDeduction = 0;
                 let btlRateDesc = 'פטור';
-                const isExemptByTaxRule = state.btlExemptWhenIncomeTaxExempt && Math.round(incomeTax) === 0;
+                const isExemptByTaxRule = targetState.btlExemptWhenIncomeTaxExempt && Math.round(incomeTax) === 0;
 
-                if (state.btlHealthStatus === 'exempt' || isExemptByTaxRule) {
+                if (targetState.btlHealthStatus === 'exempt' || isExemptByTaxRule) {
                     btlHealthDeduction = 0;
-                    btlRateDesc = isExemptByTaxRule && state.btlHealthStatus !== 'exempt'
+                    btlRateDesc = isExemptByTaxRule && targetState.btlHealthStatus !== 'exempt'
                         ? 'פטור (פטור ממס הכנסה)'
                         : 'פטור מלא';
                 } else {
@@ -1242,11 +1326,11 @@
                     const reducedPart = Math.min(insurablePension, BTL_REDUCED_THRESHOLD);
                     const fullPart = Math.max(0, insurablePension - BTL_REDUCED_THRESHOLD);
 
-                    if (state.btlHealthStatus === 'retirement_age') {
+                    if (targetState.btlHealthStatus === 'retirement_age') {
                         // גיל פרישה: מס בריאות בלבד (3.23% עד 8,261 ₪, 5.17% מעל 8,261 ₪)
                         btlHealthDeduction = (reducedPart * 0.0323) + (fullPart * 0.0517);
                         btlRateDesc = fullPart > 0 ? '3.23% / 5.17% מס בריאות' : '3.23% מס בריאות';
-                    } else if (state.btlHealthStatus === 'early_retirement') {
+                    } else if (targetState.btlHealthStatus === 'early_retirement') {
                         // פרישה מוקדמת: דמי ביטוח לאומי + מס בריאות (4.27% עד 8,261 ₪, 12.17% מעל 8,261 ₪)
                         btlHealthDeduction = (reducedPart * 0.0427) + (fullPart * 0.1217);
                         btlRateDesc = fullPart > 0 ? '4.27% / 12.17% ב"ל+בריאות' : '4.27% ב"ל+בריאות';
@@ -1271,6 +1355,8 @@
                     monthlyTax: totalDeductions
                 };
             };
+
+            const calculateMonthlyPensionTax = (eligibleGrossPension) => calculateMonthlyPensionTaxForState(state, eligibleGrossPension);
 
             // --- רינדור רשימת מקורות הצבירה (שלב 1) עם גרירה וכפתורי עדיפות ---
             let draggedSourceId = null;
@@ -1685,10 +1771,17 @@
                 summaryCardPensionPart.textContent = formatCurrency(netMonthlyPension);
                 summaryCardExtraPart.textContent = `+ ${formatCurrency(extraMonthlyIncome)}`;
 
-                liquidCashDisplay.textContent = formatCurrency(agg.liquidRemainingCapital);
+                liquidCashDisplay.textContent = formatCurrency(agg.totalLiquidInHand);
                 liquidPoolRefDisplay.textContent = formatCurrency(agg.liquidPoolCapital);
 
-                const liquidTotalShare = agg.totalAll > 0 ? Math.round((agg.liquidRemainingCapital / agg.totalAll) * 100) : 0;
+                if (agg.kibuaCapitalizationBonus > 0) {
+                    liquidCapitalizationBonusRow.classList.remove('hidden');
+                    liquidCapitalizationBonusDisplay.textContent = `+ ${formatCurrency(agg.kibuaCapitalizationBonus)}`;
+                } else {
+                    liquidCapitalizationBonusRow.classList.add('hidden');
+                }
+
+                const liquidTotalShare = agg.totalAll > 0 ? Math.round((agg.totalLiquidInHand / agg.totalAll) * 100) : 0;
                 liquidTotalShareDisplay.textContent = `${liquidTotalShare}%`;
 
                 // גרף התפלגות תלת-שכבתי
@@ -1844,36 +1937,56 @@
                 updateCalculations('tax');
             });
 
-            const syncKibuaBasicPct = (rawVal, clearSeverance = true) => {
+            const syncKibuaBasicPct = (rawVal, clearDeductions = true) => {
                 const clamped = Math.min(35, Math.max(0, isNaN(rawVal) ? 0 : rawVal));
                 const roundedHalf = Math.round(clamped * 2) / 2;
                 state.kibuaBasicPct = roundedHalf;
                 kibuaBasicPctSlider.value = roundedHalf;
                 kibuaBasicPctInput.value = roundedHalf;
-                if (clearSeverance) {
+                if (clearDeductions) {
                     state.exemptSeveranceUsed = 0;
+                    state.kibuaCapitalizationAmount = 0;
                     exemptSeveranceInput.value = '0';
+                    kibuaCapitalizationInput.value = '0';
                 }
                 updateCalculations('tax');
             };
             kibuaBasicPctSlider.addEventListener('input', (e) => syncKibuaBasicPct(parseFloat(e.target.value), true));
             kibuaBasicPctInput.addEventListener('input', (e) => syncKibuaBasicPct(parseFloat(e.target.value), true));
 
-            // חישוב קיזוז פיצויים פטורים מתוך הפטור הבסיסי (נוסחת קיבוע זכויות: פיצויים פטורים × 1.35 מתוך סל 594,090 ₪)
-            exemptSeveranceInput.addEventListener('input', (e) => {
-                const sevVal = parseCleanNumber(e.target.value);
-                state.exemptSeveranceUsed = sevVal;
-                e.target.value = formatNumber(sevVal);
-
+            // חישוב משולב של קיזוז פיצויים פטורים (× 1.35) והיוון קצבה מבוקש מתוך סל הפטור הבסיסי (594,090 ₪)
+            const recalculateBasicPctFromPoolDeductions = () => {
                 const basicCapitalPool = KIBUA_CEILING_MONTHLY * (KIBUA_BASIC_MAX_PCT / 100) * 180; // 594,090 ₪
-                const weightedSeverance = sevVal * 1.35;
-                const remainingPoolRatio = Math.max(0, (basicCapitalPool - weightedSeverance) / basicCapitalPool);
+                const weightedSeverance = (state.exemptSeveranceUsed || 0) * 1.35;
+                const maxAllowedCapitalization = Math.max(0, basicCapitalPool - weightedSeverance);
+
+                if ((state.kibuaCapitalizationAmount || 0) > maxAllowedCapitalization) {
+                    state.kibuaCapitalizationAmount = Math.round(maxAllowedCapitalization);
+                    kibuaCapitalizationInput.value = formatNumber(state.kibuaCapitalizationAmount);
+                }
+
+                const totalUsedFromPool = weightedSeverance + (state.kibuaCapitalizationAmount || 0);
+                const remainingPoolRatio = Math.max(0, (basicCapitalPool - totalUsedFromPool) / basicCapitalPool);
                 const computedBasicPct = Math.round((KIBUA_BASIC_MAX_PCT * remainingPoolRatio) * 100) / 100;
 
                 state.kibuaBasicPct = computedBasicPct;
                 kibuaBasicPctSlider.value = Math.round(computedBasicPct * 2) / 2;
                 kibuaBasicPctInput.value = computedBasicPct;
                 updateCalculations('tax');
+            };
+
+            exemptSeveranceInput.addEventListener('input', (e) => {
+                const sevVal = parseCleanNumber(e.target.value);
+                state.exemptSeveranceUsed = sevVal;
+                e.target.value = formatNumber(sevVal);
+                recalculateBasicPctFromPoolDeductions();
+            });
+
+            kibuaCapitalizationInput.addEventListener('input', (e) => {
+                const capVal = parseCleanNumber(e.target.value);
+                state.kibuaCapitalizationAmount = capVal;
+                e.target.value = formatNumber(capVal);
+                recalculateBasicPctFromPoolDeductions();
             });
 
             // נקודות זיכוי
@@ -1924,6 +2037,7 @@
                     ? d.kibuaBasicPct
                     : (d.kibuaExemptPct !== undefined ? Math.max(0, Math.min(35, d.kibuaExemptPct - 22.5)) : 35);
                 state.exemptSeveranceUsed = d.exemptSeveranceUsed || 0;
+                state.kibuaCapitalizationAmount = d.kibuaCapitalizationAmount || 0;
                 state.creditPoints = d.creditPoints ?? 2.25;
                 state.btlHealthStatus = d.btlHealthStatus || 'retirement_age';
                 state.btlExemptWhenIncomeTaxExempt = d.btlExemptWhenIncomeTaxExempt !== undefined ? d.btlExemptWhenIncomeTaxExempt : true;
@@ -1938,6 +2052,7 @@
                 kibuaBasicPctSlider.value = state.kibuaBasicPct;
                 kibuaBasicPctInput.value = state.kibuaBasicPct;
                 exemptSeveranceInput.value = formatNumber(state.exemptSeveranceUsed);
+                kibuaCapitalizationInput.value = formatNumber(state.kibuaCapitalizationAmount);
                 btlHealthStatusSelect.value = state.btlHealthStatus;
                 btlExemptWhenIncomeTaxExemptCheckbox.checked = state.btlExemptWhenIncomeTaxExempt;
                 syncCreditPoints(state.creditPoints);
@@ -1945,6 +2060,268 @@
                 renderSourcesList();
                 updateCalculations('all');
             };
+
+            // --- מערכת השוואת תרחישים זה-מול-זה (Side-by-Side Comparison) ---
+            let selectedCompareKeys = ['current', 'quick_100', 'quick_0'];
+
+            const getCompareCatalog = () => {
+                const catalog = [
+                    {
+                        key: 'current',
+                        label: `המצב הנוכחי על המסך (${Math.round(state.liquidToPensionPct)}% לקצבה)`,
+                        data: JSON.parse(JSON.stringify(state))
+                    },
+                    {
+                        key: 'quick_100',
+                        label: 'תרחיש מקסימום קצבה (100% מהנזיל לקצבה)',
+                        data: { ...JSON.parse(JSON.stringify(state)), liquidToPensionPct: 100 }
+                    },
+                    {
+                        key: 'quick_50',
+                        label: 'תרחיש מאוזן (50% לקצבה / 50% נזיל)',
+                        data: { ...JSON.parse(JSON.stringify(state)), liquidToPensionPct: 50 }
+                    },
+                    {
+                        key: 'quick_0',
+                        label: 'תרחיש נזילות מקסימלית (0% מהנזיל לקצבה)',
+                        data: { ...JSON.parse(JSON.stringify(state)), liquidToPensionPct: 0 }
+                    }
+                ];
+
+                const saved = getSavedVersions();
+                saved.forEach((ver) => {
+                    catalog.push({
+                        key: `ver_${ver.id}`,
+                        label: `שמור: ${ver.name}`,
+                        data: JSON.parse(JSON.stringify(ver.data))
+                    });
+                });
+
+                return catalog;
+            };
+
+            const evaluateScenarioMetrics = (scenarioData) => {
+                const agg = computeAggregatesForState(scenarioData);
+                const taxInfo = calculateMonthlyPensionTaxForState(scenarioData, agg.totalEligibleMonthlyPension);
+                const netMonthlyPension = Math.max(0, agg.totalMonthlyPension - taxInfo.monthlyTax);
+                const extraMonthlyIncome = (scenarioData.btlPension || 0) + (scenarioData.otherIncome || 0);
+                const totalHouseholdIncome = netMonthlyPension + extraMonthlyIncome;
+                const pct = Math.round(scenarioData.liquidToPensionPct || 0);
+
+                return {
+                    pct,
+                    remainingPct: 100 - pct,
+                    grossPension: agg.totalMonthlyPension,
+                    incomeTax: taxInfo.incomeTax,
+                    btlHealth: taxInfo.btlHealthDeduction,
+                    totalDeductions: taxInfo.monthlyTax,
+                    netMonthlyPension,
+                    totalHouseholdIncome,
+                    liquidInHand: agg.totalLiquidInHand
+                };
+            };
+
+            const renderComparisonTable = () => {
+                const catalog = getCompareCatalog();
+                const validKeys = selectedCompareKeys.map((k, idx) => {
+                    if (catalog.some(item => item.key === k)) return k;
+                    return catalog[Math.min(idx, catalog.length - 1)].key;
+                });
+                selectedCompareKeys = validKeys;
+
+                const cols = validKeys.map(k => catalog.find(item => item.key === k));
+                const metrics = cols.map(c => evaluateScenarioMetrics(c.data));
+                const base = metrics[0];
+
+                const buildSelectHtml = (colIdx) => {
+                    const optionsHtml = catalog.map(item => `
+                        <option value="${escapeHtml(item.key)}" ${item.key === validKeys[colIdx] ? 'selected' : ''}>
+                            ${escapeHtml(item.label)}
+                        </option>
+                    `).join('');
+                    return `
+                        <select data-col-idx="${colIdx}" class="compare-col-select w-full text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl px-2.5 py-2 outline-none focus:border-indigo-500 cursor-pointer">
+                            ${optionsHtml}
+                        </select>
+                    `;
+                };
+
+                const formatDiffBadge = (diffVal, suffix = '₪', invertGood = false) => {
+                    const rounded = Math.round(diffVal);
+                    if (rounded === 0) return `<span class="text-[10px] text-slate-400 block mt-0.5">זהה לעמודה א'</span>`;
+                    const isPositive = rounded > 0;
+                    const isGood = invertGood ? !isPositive : isPositive;
+                    const colorClass = isGood ? 'text-emerald-700 bg-emerald-50' : 'text-amber-700 bg-amber-50';
+                    const sign = isPositive ? '+' : '';
+                    return `<span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded mt-1 tabular-nums ${colorClass}">${sign}${rounded.toLocaleString('he-IL')} ${suffix}</span>`;
+                };
+
+                const calcBreakevenText = (m, idx) => {
+                    if (idx === 0) return '<span class="text-slate-400 text-xs">תרחיש בסיס להשוואה</span>';
+                    const pensionDiff = m.netMonthlyPension - base.netMonthlyPension;
+                    const liquidDiff = m.liquidInHand - base.liquidInHand;
+
+                    if (Math.abs(pensionDiff) < 5 && Math.abs(liquidDiff) < 100) {
+                        return '<span class="text-slate-500 text-xs">תוצאה זהה לעמודה א\'</span>';
+                    }
+                    if (pensionDiff > 0 && liquidDiff < 0) {
+                        const years = Math.abs(liquidDiff) / (pensionDiff * 12);
+                        return `<span class="font-extrabold text-indigo-800 text-xs">תוספת הקצבה מחזירה את ההון הנזיל תוך ${years.toFixed(1)} שנים</span>`;
+                    }
+                    if (pensionDiff < 0 && liquidDiff > 0) {
+                        const years = liquidDiff / (Math.abs(pensionDiff) * 12);
+                        return `<span class="font-extrabold text-emerald-700 text-xs">ההון הנזיל הנוסף שווה ל-${years.toFixed(1)} שנות הפרש קצבה</span>`;
+                    }
+                    if (pensionDiff >= 0 && liquidDiff >= 0) {
+                        return '<span class="font-extrabold text-emerald-700 text-xs">עדיף גם בקצבה וגם בהון הנזיל!</span>';
+                    }
+                    return '<span class="text-amber-700 text-xs">נמוך יותר בשני הפרמטרים</span>';
+                };
+
+                compareTableContainer.innerHTML = `
+                    <table class="w-full border-collapse text-right text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-slate-200">
+                                <th class="p-2.5 w-1/4 text-slate-500 font-bold align-bottom">פרמטר להשוואה</th>
+                                <th class="p-2.5 w-1/4 bg-indigo-50/50 rounded-tr-xl">
+                                    <div class="text-[11px] font-extrabold text-indigo-800 mb-1">עמודה א' (בסיס)</div>
+                                    ${buildSelectHtml(0)}
+                                </th>
+                                <th class="p-2.5 w-1/4 bg-slate-50/70">
+                                    <div class="text-[11px] font-extrabold text-slate-600 mb-1">עמודה ב'</div>
+                                    ${buildSelectHtml(1)}
+                                </th>
+                                <th class="p-2.5 w-1/4 bg-slate-50/70 rounded-tl-xl">
+                                    <div class="text-[11px] font-extrabold text-slate-600 mb-1">עמודה ג'</div>
+                                    ${buildSelectHtml(2)}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 tabular-nums">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">חלוקת הכסף הנזיל</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-bold text-slate-800 ${i === 0 ? 'bg-indigo-50/30' : ''}">
+                                        ${m.pct}% לקצבה / ${m.remainingPct}% נזיל
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">קצבת פנסיה חודשית ברוטו</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-bold text-slate-900 ${i === 0 ? 'bg-indigo-50/30' : ''}">
+                                        ${formatCurrency(m.grossPension)}
+                                        ${i > 0 ? formatDiffBadge(m.grossPension - base.grossPension) : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">ניכויי מס הכנסה + בריאות/ב"ל</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-semibold text-rose-700 ${i === 0 ? 'bg-indigo-50/30' : ''}">
+                                        ${formatCurrency(m.totalDeductions)}
+                                        ${i > 0 ? formatDiffBadge(m.totalDeductions - base.totalDeductions, '₪', true) : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr class="bg-blue-50/40">
+                                <td class="p-3 font-extrabold text-blue-950">קצבת פנסיה חודשית נטו</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-extrabold text-base text-blue-900 ${i === 0 ? 'bg-indigo-100/40' : ''}">
+                                        ${formatCurrency(m.netMonthlyPension)}
+                                        ${i > 0 ? formatDiffBadge(m.netMonthlyPension - base.netMonthlyPension) : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-teal-900">סך הכנסה חודשית כוללת</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-extrabold text-teal-800 ${i === 0 ? 'bg-indigo-50/30' : ''}">
+                                        ${formatCurrency(m.totalHouseholdIncome)}
+                                        ${i > 0 ? formatDiffBadge(m.totalHouseholdIncome - base.totalHouseholdIncome) : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr class="bg-emerald-50/40">
+                                <td class="p-3 font-extrabold text-emerald-950">כסף נזיל שנשאר ביד (חד-פעמי)</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 font-extrabold text-base text-emerald-700 ${i === 0 ? 'bg-indigo-100/40' : ''}">
+                                        ${formatCurrency(m.liquidInHand)}
+                                        ${i > 0 ? formatDiffBadge(m.liquidInHand - base.liquidInHand) : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr class="bg-slate-50/90">
+                                <td class="p-3 font-bold text-slate-800">נקודת איזון כלכלית</td>
+                                ${metrics.map((m, i) => `
+                                    <td class="p-3 leading-snug ${i === 0 ? 'bg-indigo-50/40' : ''}">
+                                        ${calcBreakevenText(m, i)}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400 text-xs">בחירת תרחיש לעבודה</td>
+                                ${cols.map((c, i) => `
+                                    <td class="p-3 ${i === 0 ? 'bg-indigo-50/30' : ''}">
+                                        <button type="button" data-apply-col="${i}" class="apply-compare-col-btn w-full py-1.5 px-2.5 rounded-lg text-xs font-bold bg-blue-900 hover:bg-blue-800 text-white transition-colors cursor-pointer">
+                                            טען תרחיש למסך
+                                        </button>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            };
+
+            openCompareModalBtn.addEventListener('click', () => {
+                renderComparisonTable();
+                compareModal.classList.remove('hidden');
+            });
+
+            closeCompareModalBtn.addEventListener('click', () => {
+                compareModal.classList.add('hidden');
+            });
+
+            compareModal.addEventListener('click', (e) => {
+                if (e.target === compareModal) compareModal.classList.add('hidden');
+            });
+
+            comparePresetCurrentVsExtremesBtn.addEventListener('click', () => {
+                selectedCompareKeys = ['current', 'quick_100', 'quick_0'];
+                renderComparisonTable();
+            });
+
+            comparePresetSavedBtn.addEventListener('click', () => {
+                const saved = getSavedVersions();
+                selectedCompareKeys = [
+                    'current',
+                    saved[0] ? `ver_${saved[0].id}` : 'quick_100',
+                    saved[1] ? `ver_${saved[1].id}` : 'quick_0'
+                ];
+                renderComparisonTable();
+            });
+
+            compareTableContainer.addEventListener('change', (e) => {
+                const sel = e.target.closest('.compare-col-select');
+                if (!sel) return;
+                const colIdx = parseInt(sel.dataset.colIdx, 10);
+                selectedCompareKeys[colIdx] = sel.value;
+                renderComparisonTable();
+            });
+
+            compareTableContainer.addEventListener('click', (e) => {
+                const applyBtn = e.target.closest('.apply-compare-col-btn');
+                if (!applyBtn) return;
+                const colIdx = parseInt(applyBtn.dataset.applyCol, 10);
+                const catalog = getCompareCatalog();
+                const chosen = catalog.find(item => item.key === selectedCompareKeys[colIdx]);
+                if (chosen) {
+                    applyStateFromData(chosen.data);
+                    compareModal.classList.add('hidden');
+                    showToast(`נטען למסך: ${chosen.label}`);
+                }
+            });
 
             const renderSavedVersionsList = () => {
                 const list = getSavedVersions();
@@ -2114,6 +2491,7 @@
                     kibuaAdditionalApplied: true,
                     kibuaBasicPct: 35,
                     exemptSeveranceUsed: 0,
+                    kibuaCapitalizationAmount: 0,
                     creditPoints: 2.25,
                     btlHealthStatus: 'retirement_age',
                     btlExemptWhenIncomeTaxExempt: true
@@ -2157,7 +2535,7 @@
                     ['קצבת זקנה (ביטוח לאומי)', Math.round(state.btlPension || 0), 'הכנסה חודשית קבועה'],
                     ['הכנסה קבועה נוספת', Math.round(state.otherIncome || 0), 'שכ"ד / פנסיה תקציבית / אחר'],
                     ['סה"כ הכנסה חודשית כוללת למשק הבית', Math.round(totalHouseholdIncome), 'פנסיה נטו + ביטוח לאומי והכנסות נוספות'],
-                    ['יתרת כסף נזיל שנשאר למשיכה מיידית', Math.round(agg.liquidRemainingCapital), `${remainingPct}% מתוך הכספים הניתנים למשיכה`],
+                    ['יתרת כסף נזיל שנשאר למשיכה מיידית (כולל היוון בקיבוע)', Math.round(agg.totalLiquidInHand), `${remainingPct}% מהנזילים (${Math.round(agg.liquidRemainingCapital).toLocaleString('he-IL')} ₪) + היוון בקיבוע (${Math.round(agg.kibuaCapitalizationBonus).toLocaleString('he-IL')} ₪)`],
                     [],
                     ['פירוט מקורות הצבירה (לפי סדר עדיפות ההמרה)'],
                     ['עדיפות', 'שם המקור / הפוליסה', 'סיווג כספים', 'אופי קצבה', 'סכום צבירה (₪)', 'מקדם המרה', 'סכום מומר לקצבה (₪)', 'קצבה חודשית ברוטו (₪)', 'סכום שנשאר נזיל (₪)']
@@ -2315,9 +2693,9 @@
                         </div>
                         <div style="background: #f0fdf4; border: 2px solid #86efac; color: #0f172a; padding: 14px; border-radius: 12px;">
                             <div style="font-size: 12px; color: #065f46; font-weight: 700;">כסף נזיל שנשאר ביד</div>
-                            <div style="font-size: 23px; font-weight: 800; color: #059669; margin: 5px 0;">${pdfCur(agg.liquidRemainingCapital)}</div>
+                            <div style="font-size: 23px; font-weight: 800; color: #059669; margin: 5px 0;">${pdfCur(agg.totalLiquidInHand)}</div>
                             <div style="font-size: 10.5px; color: #334155; line-height: 1.5;">
-                                מתוך ${pdfCur(agg.liquidPoolCapital)} נזילים<br>
+                                מתוך ${pdfCur(agg.liquidPoolCapital)} נזילים${agg.kibuaCapitalizationBonus > 0 ? ` + ${pdfCur(agg.kibuaCapitalizationBonus)} היוון` : ''}<br>
                                 מהווה ${liqShare}% מסך הצבירה הכוללת
                             </div>
                         </div>
